@@ -97,7 +97,18 @@ section{padding:84px 0}
 .steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;font-size:14px}
 .count{display:flex;align-items:baseline;gap:10px;margin-top:22px;color:var(--mute);font-size:14px}.count b{font-weight:800;font-size:32px;line-height:1;color:var(--tx);letter-spacing:-.02em}
 
-/* footer */
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.st{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:2px}
+.st i{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:rgba(255,90,95,.12);margin-bottom:10px}
+.st i svg{width:20px;height:20px;stroke:var(--red);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.st b{font-size:clamp(26px,4.4vw,38px);font-weight:800;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}
+.st span{color:var(--mute);font-size:13.5px}
+.f{padding:24px}.f i{width:46px;height:46px}.f:hover{background:var(--card2)}
+.bt{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:999px;padding:8px 16px;font-size:13px;font-weight:600;cursor:pointer;transition:background .2s}
+.bt:hover{background:var(--card2)}.bt svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cp{align-items:center}.cp .cl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
+@media(max-width:560px){.sg{grid-template-columns:1fr}.st{flex-direction:row;align-items:center;gap:14px;padding:16px 18px}.st i{margin:0}.st b{margin-left:auto;order:3}.cp{flex-direction:column;align-items:flex-start}}
+footer{margin-top:30px
 .soc{display:flex;gap:10px}
 .soc a{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;transition:background .2s,transform .2s}
 .soc a:hover{background:var(--red);border-color:var(--red);transform:translateY(-2px)}
@@ -146,6 +157,12 @@ footer::before{content:"";position:absolute;left:50%;top:-1px;width:min(520px,70
   </div>
 </div></header>
 
+<section id="stats" style="padding-top:8px"><div class="wrap"><div class="sg">
+  <div class="st"><i><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm14 10v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></i><b data-k="users">—</b><span>Total users</span></div>
+  <div class="st"><i><svg viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg></i><b data-k="downloads">—</b><span>Downloads</span></div>
+  <div class="st"><i><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12zm11 3a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg></i><b data-k="visitors">—</b><span>Site visitors</span></div>
+</div></div></section>
+
 <section id="features"><div class="wrap">
   <div class="eyebrow rv">Features</div>
   <h2 class="rv">Everything you need</h2>
@@ -171,10 +188,9 @@ footer::before{content:"";position:absolute;left:50%;top:-1px;width:min(520px,70
       <h2>Get Music Studio</h2>
       <p class="lead">Free APK for Android 8.0 and above. Choose where to download from.</p>
       <div class="cta" style="justify-content:flex-start">
-        <a class="btn red" href="https://github.com/M41NUL/MusicStudio/releases/latest/download/Music.Studio.apk">Download APK</a>
-        <a class="btn" href="https://apk-cloud.vercel.app/d/music-studio">ApkCloud</a>
+        <a class="btn red" href="/download">Download APK</a>
+        <a class="btn" data-dl="apkcloud" href="https://apk-cloud.vercel.app/d/music-studio">ApkCloud</a>
       </div>
-      <div class="count" id="cnt" hidden><b id="cn">0</b><span>downloads on GitHub</span></div>
     </div>
     <ol class="steps">
       <li>Download the APK file</li>
@@ -198,10 +214,13 @@ footer::before{content:"";position:absolute;left:50%;top:-1px;width:min(520px,70
   </div>
     </div>
     <div class="fc"><h4>Explore</h4><a href="#features">Features</a><a href="#screens">Screens</a><a href="#download">Download</a></div>
-    <div class="fc"><h4>Get the app</h4><a href="https://github.com/M41NUL/MusicStudio/releases/latest/download/Music.Studio.apk">GitHub Releases</a><a href="https://apk-cloud.vercel.app/d/music-studio">ApkCloud</a><a href="https://github.com/M41NUL/MusicStudio" target="_blank" rel="noopener">Source code</a></div>
+    <div class="fc"><h4>Get the app</h4><a href="/download">GitHub Releases</a><a data-dl="apkcloud" href="https://apk-cloud.vercel.app/d/music-studio">ApkCloud</a><a href="https://github.com/M41NUL/MusicStudio" target="_blank" rel="noopener">Source code</a></div>
     <div class="fc"><h4>Legal</h4><a href="privacy/">Privacy Policy</a><a href="terms/">Terms &amp; Conditions</a><a href="mailto:devmainulislam@gmail.com">Contact</a></div>
   </div>
-  <div class="cp"><span>© <span id="yr">2026</span> Music Studio. All rights reserved.</span><span>Developed by <a href="https://github.com/M41NUL" target="_blank" rel="noopener">Mainul Islam</a></span></div>
+  <div class="cp">
+    <div class="cl"><span>© <span id="yr">2026</span> Music Studio. All rights reserved.</span><a href="privacy">Privacy</a><a href="terms">Terms</a><span>v1.0.0 · Android 8.0+</span></div>
+    <div class="cl"><span>Designed &amp; developed by <a href="https://github.com/M41NUL" target="_blank" rel="noopener">Mainul Islam</a></span><a class="bt" href="#top"><svg viewBox="0 0 24 24"><path d="M12 19V5m-6 6l6-6 6 6"/></svg>Top</a></div>
+  </div>
 </div></footer>
 
 <script>
@@ -248,11 +267,13 @@ $('yr').textContent=new Date().getFullYear();
 var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});
 document.querySelectorAll('.rv').forEach(function(el,i){el.style.transitionDelay=(i%4)*60+'ms';io.observe(el)});
 
-var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-function showCount(n){var c=$('cnt'),el=$('cn');c.hidden=false;if(reduce){el.textContent=n.toLocaleString();return}var s=performance.now();(function step(now){var p=Math.min((now-s)/900,1);el.textContent=Math.round(n*(1-Math.pow(1-p,3))).toLocaleString();if(p<1)requestAnimationFrame(step)})(s)}
-(function(){var key='ms_dl',c=null;try{c=JSON.parse(sessionStorage.getItem(key)||'null')}catch(e){}
-if(c&&Date.now()-c.t<600000){showCount(c.n);return}
-fetch('https://api.github.com/repos/M41NUL/MusicStudio/releases?per_page=100',{headers:{Accept:'application/vnd.github+json'}}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(rs){var n=0;rs.forEach(function(r){(r.assets||[]).forEach(function(a){n+=a.download_count||0})});try{sessionStorage.setItem(key,JSON.stringify({n:n,t:Date.now()}))}catch(e){}showCount(n)}).catch(function(){})})();
+
+function vid(){try{var v=localStorage.getItem('ms_vid');if(!v){v=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now().toString(36));localStorage.setItem('ms_vid',v)}return v}catch(e){return null}}
+function post(b){try{return fetch('/api/track',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b),keepalive:true})}catch(e){return Promise.resolve()}}
+function num(el,n){var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;if(rm){el.textContent=n.toLocaleString();return}var s=performance.now();(function f(t){var p=Math.min((t-s)/900,1);el.textContent=Math.round(n*(1-Math.pow(1-p,3))).toLocaleString();if(p<1)requestAnimationFrame(f)})(s)}
+var seen=false;try{seen=sessionStorage.getItem('ms_seen')}catch(e){}
+(seen?Promise.resolve():post({type:'visit',id:vid()})).then(function(){try{sessionStorage.setItem('ms_seen','1')}catch(e){}return fetch('/api/stats')}).then(function(r){return r.json()}).then(function(d){if(!d.ok)return;document.querySelectorAll('[data-k]').forEach(function(el){num(el,d[el.dataset.k]||0)})}).catch(function(){});
+document.addEventListener('click',function(e){var a=e.target.closest('[data-dl]');if(a)post({type:'download'})});
 })();
 </script>
 </body>
