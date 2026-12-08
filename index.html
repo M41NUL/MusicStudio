@@ -6,13 +6,13 @@
 <title>Music Studio – Offline &amp; online music player for Android</title>
 <meta name="description" content="Music Studio is a fast, minimal music player for Android. Offline library, online streaming, synced lyrics, equalizer and more.">
 <meta name="theme-color" content="#0b0c10">
-<link rel="icon" href="assets/favicon.png">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/logo.png">
 <meta property="og:title" content="Music Studio">
 <meta property="og:description" content="A beautiful, fast and minimal music player for Android.">
 <meta property="og:image" content="assets/screens/now-playing.webp">
 <style>
-@font-face{font-family:'Doto';src:url(assets/fonts/doto.ttf) format('truetype');font-weight:100 900;font-display:swap}
-:root{--bg:#0b0c10;--card:#15171d;--card2:#1b1e26;--line:#262a33;--tx:#f4f5f7;--mute:#9298a5;--red:#ff5a5f;--dot:'Doto','DotGothic16','Courier New',monospace;--ui:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+:root{--bg:#0b0c10;--card:#15171d;--card2:#1b1e26;--line:#262a33;--tx:#f4f5f7;--mute:#9298a5;--red:#ff5a5f;--ui:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{background:var(--bg);color:var(--tx);font-family:var(--ui);line-height:1.5;overflow-x:hidden;padding-bottom:env(safe-area-inset-bottom)}
@@ -24,13 +24,13 @@ a{color:inherit;text-decoration:none}
 .nd::after{display:none}
 .eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);font-weight:600}
 .eyebrow::after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--red);margin-left:8px;vertical-align:1px}
-h2{font-family:var(--dot);font-weight:400;font-size:clamp(30px,5vw,46px);line-height:1.1;margin:10px 0 34px}
+h2{font-weight:800;font-size:clamp(28px,5vw,42px);line-height:1.1;letter-spacing:-.025em;margin:10px 0 34px}
 
 /* nav */
 nav{position:fixed;inset:0 0 auto;z-index:50;padding-top:env(safe-area-inset-top);background:rgba(11,12,16,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
 nav.s{border-color:var(--line)}
 .nv{display:flex;align-items:center;justify-content:space-between;height:64px}
-.brand{display:flex;align-items:center;gap:10px;font-family:var(--dot);font-size:20px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.01em}
 .brand img{width:34px;height:34px;border-radius:50%}
 .links{display:flex;align-items:center;gap:26px;font-size:14px;color:var(--mute)}
 .links a:hover{color:var(--tx)}
@@ -48,7 +48,7 @@ nav.s{border-color:var(--line)}
 .pills{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:26px}
 .pill{padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);font-size:13px;font-weight:600;color:var(--mute)}
 .pill.r{background:var(--red);border-color:var(--red);color:#fff}
-h1{font-family:var(--dot);font-weight:400;font-size:clamp(40px,10vw,108px);line-height:1;letter-spacing:.02em}
+h1{font-weight:800;font-size:clamp(40px,9.5vw,96px);line-height:1;letter-spacing:-.035em}
 .sub{margin:20px auto 34px;max-width:520px;color:var(--mute);font-size:clamp(16px,2.2vw,19px)}
 .cta{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
 .stage{position:relative;height:clamp(380px,62vw,640px);margin-top:64px;display:flex;justify-content:center;align-items:flex-start}
@@ -95,7 +95,7 @@ section{padding:84px 0}
 .steps{display:grid;gap:12px;counter-reset:s}
 .steps li{list-style:none;display:flex;gap:14px;align-items:center;background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:15px}
 .steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;font-size:14px}
-.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.count{display:flex;align-items:baseline;gap:10px;margin-top:22px;color:var(--mute);font-size:14px}.count b{font-weight:800;font-size:32px;line-height:1;color:var(--tx);letter-spacing:-.02em}
 
 /* footer */
 .soc{display:flex;gap:10px}
@@ -107,17 +107,16 @@ section{padding:84px 0}
 .rv.in{opacity:1;transform:none}
 
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1.3px);background-size:22px 22px;-webkit-mask-image:linear-gradient(#000,transparent 75%);mask-image:linear-gradient(#000,transparent 75%)}
-h2{text-transform:uppercase}
 .btn{text-transform:uppercase;letter-spacing:.07em;font-size:13px}
 .pill{text-transform:uppercase;letter-spacing:.09em;font-size:11px}
 .links{text-transform:uppercase;letter-spacing:.1em;font-size:12px}
 .links .btn{letter-spacing:.07em}
-.sub{font-family:var(--dot);font-size:clamp(17px,2.6vw,22px);letter-spacing:.04em}
+.sub{font-weight:500;font-size:clamp(17px,2.6vw,22px);letter-spacing:0}
 .sl{flex-basis:280px}.sl .ph{width:280px}.trk{padding-inline:calc(50vw - 140px)}
 .sl.on .ph{box-shadow:0 50px 90px -25px rgba(255,90,95,.4),0 0 0 1px rgba(255,90,95,.55),0 30px 60px -20px #000}
-.sl p{font-family:var(--dot);text-transform:uppercase;letter-spacing:.1em;font-size:15px;font-weight:400}
+.sl p{letter-spacing:0;font-size:15px;font-weight:600}
 .f b{font-size:15px;letter-spacing:.01em}
-footer{margin-top:30px;background:#07080b;border-top:1px solid var(--line);position:relative;padding:64px 0 calc(28px + env(safe-area-inset-bottom));font-family:var(--ui)}
+footer{margin-top:30px;background:#0e1015;border-top:1px solid var(--line);position:relative;padding:64px 0 calc(28px + env(safe-area-inset-bottom));font-family:var(--ui)}
 footer::before{content:"";position:absolute;left:50%;top:-1px;width:min(520px,70%);height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,var(--red),transparent)}
 .fg{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:36px}
 .fb p{color:var(--mute);font-size:14px;max-width:300px;margin:16px 0 22px}
@@ -133,18 +132,13 @@ footer::before{content:"";position:absolute;left:50%;top:-1px;width:min(520px,70
 <body>
 
 <nav id="nav"><div class="wrap nv">
-  <a class="brand" href="#top"><img src="assets/logo.png" alt="Music Studio logo" width="34" height="34"><span class="dot">MUSIC STUDIO</span></a>
+  <a class="brand" href="#top"><img src="assets/logo.png" alt="Music Studio logo" width="34" height="34"><span>Music Studio</span></a>
   <div class="links"><a href="#features">Features</a><a href="#screens">Screens</a><a href="#download">Download</a><a class="btn red sm" href="#download">Get the app</a></div>
 </div></nav>
 
 <header class="hero" id="top"><div class="wrap">
-  <div class="pills"><span class="pill r">New Release</span><span class="pill">Version 1.0.0</span><span class="pill">Android 8.0+</span></div>
-  <h1 class="dot">MUSIC STUDIO</h1>
+  <h1>Music Studio</h1>
   <p class="sub">Your music, online and offline.</p>
-  <div class="cta">
-    <a class="btn red" href="https://github.com/M41NUL/MusicStudio/releases/latest/download/Music.Studio.apk"><svg viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2 0-.4-.5-1.6.2-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.6.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>GitHub Releases</a>
-    <a class="btn" href="https://apk-cloud.vercel.app/d/music-studio"><svg viewBox="0 0 24 24"><path d="M19.4 10.04A7.5 7.5 0 0 0 5.1 8.6 5.5 5.5 0 0 0 6 19.5h12.5a4.5 4.5 0 0 0 .9-8.96z"/></svg>ApkCloud</a>
-  </div>
   <div class="stage">
     <div class="ph l"><img src="assets/screens/home.webp" alt="Home screen" loading="eager"></div>
     <div class="ph r"><img src="assets/screens/songs.webp" alt="Songs screen" loading="eager"></div>
@@ -154,13 +148,13 @@ footer::before{content:"";position:absolute;left:50%;top:-1px;width:min(520px,70
 
 <section id="features"><div class="wrap">
   <div class="eyebrow rv">Features</div>
-  <h2 class="rv dot">Everything you need</h2>
+  <h2 class="rv">Everything you need</h2>
   <div class="grid" id="fg"></div>
 </div></section>
 
 <section class="shots" id="screens"><div class="wrap">
   <div class="eyebrow rv">Screens</div>
-  <h2 class="rv dot">See it in action</h2>
+  <h2 class="rv">See it in action</h2>
 </div>
   <div class="trk" id="trk"></div>
   <div class="ctl">
@@ -174,13 +168,13 @@ footer::before{content:"";position:absolute;left:50%;top:-1px;width:min(520px,70
   <div class="dl rv">
     <div>
       <div class="eyebrow">Download</div>
-      <h2 class="dot">Get Music Studio</h2>
+      <h2>Get Music Studio</h2>
       <p class="lead">Free APK for Android 8.0 and above. Choose where to download from.</p>
       <div class="cta" style="justify-content:flex-start">
         <a class="btn red" href="https://github.com/M41NUL/MusicStudio/releases/latest/download/Music.Studio.apk">Download APK</a>
         <a class="btn" href="https://apk-cloud.vercel.app/d/music-studio">ApkCloud</a>
       </div>
-      <div class="meta"><span class="pill">v1.0.0</span><span class="pill">14.6 MB</span><span class="pill">Android 8.0+</span></div>
+      <div class="count" id="cnt" hidden><b id="cn">0</b><span>downloads on GitHub</span></div>
     </div>
     <ol class="steps">
       <li>Download the APK file</li>
@@ -193,7 +187,7 @@ footer::before{content:"";position:absolute;left:50%;top:-1px;width:min(520px,70
 <footer><div class="wrap">
   <div class="fg">
     <div class="fb">
-      <a class="brand" href="#top"><img src="assets/logo.png" alt="" width="34" height="34"><span class="dot">MUSIC STUDIO</span></a>
+      <a class="brand" href="#top"><img src="assets/logo.png" alt="" width="34" height="34"><span>Music Studio</span></a>
       <p>A beautiful, fast and minimal music player for Android. Your music, online and offline.</p>
       <div class="soc">
     <a href="https://github.com/M41NUL/MusicStudio" aria-label="GitHub" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2 0-.4-.5-1.6.2-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.6.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg></a>
@@ -205,7 +199,7 @@ footer::before{content:"";position:absolute;left:50%;top:-1px;width:min(520px,70
     </div>
     <div class="fc"><h4>Explore</h4><a href="#features">Features</a><a href="#screens">Screens</a><a href="#download">Download</a></div>
     <div class="fc"><h4>Get the app</h4><a href="https://github.com/M41NUL/MusicStudio/releases/latest/download/Music.Studio.apk">GitHub Releases</a><a href="https://apk-cloud.vercel.app/d/music-studio">ApkCloud</a><a href="https://github.com/M41NUL/MusicStudio" target="_blank" rel="noopener">Source code</a></div>
-    <div class="fc"><h4>Legal</h4><a href="https://m41nul.github.io/musicstudio-legal/privacy.html" target="_blank" rel="noopener">Privacy Policy</a><a href="https://m41nul.github.io/musicstudio-legal/terms.html" target="_blank" rel="noopener">Terms &amp; Conditions</a><a href="mailto:devmainulislam@gmail.com">Contact</a></div>
+    <div class="fc"><h4>Legal</h4><a href="privacy/">Privacy Policy</a><a href="terms/">Terms &amp; Conditions</a><a href="mailto:devmainulislam@gmail.com">Contact</a></div>
   </div>
   <div class="cp"><span>© <span id="yr">2026</span> Music Studio. All rights reserved.</span><span>Developed by <a href="https://github.com/M41NUL" target="_blank" rel="noopener">Mainul Islam</a></span></div>
 </div></footer>
@@ -253,6 +247,12 @@ var nav=$('nav');addEventListener('scroll',function(){nav.classList.toggle('s',s
 $('yr').textContent=new Date().getFullYear();
 var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});
 document.querySelectorAll('.rv').forEach(function(el,i){el.style.transitionDelay=(i%4)*60+'ms';io.observe(el)});
+
+var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function showCount(n){var c=$('cnt'),el=$('cn');c.hidden=false;if(reduce){el.textContent=n.toLocaleString();return}var s=performance.now();(function step(now){var p=Math.min((now-s)/900,1);el.textContent=Math.round(n*(1-Math.pow(1-p,3))).toLocaleString();if(p<1)requestAnimationFrame(step)})(s)}
+(function(){var key='ms_dl',c=null;try{c=JSON.parse(sessionStorage.getItem(key)||'null')}catch(e){}
+if(c&&Date.now()-c.t<600000){showCount(c.n);return}
+fetch('https://api.github.com/repos/M41NUL/MusicStudio/releases?per_page=100',{headers:{Accept:'application/vnd.github+json'}}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(rs){var n=0;rs.forEach(function(r){(r.assets||[]).forEach(function(a){n+=a.download_count||0})});try{sessionStorage.setItem(key,JSON.stringify({n:n,t:Date.now()}))}catch(e){}showCount(n)}).catch(function(){})})();
 })();
 </script>
 </body>
