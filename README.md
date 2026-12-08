@@ -16,7 +16,7 @@ Offline library · Online streaming · Dark, clean design</p>
 
 <br><br>
 
-<img src="assets/overview.png" alt="Music Studio overview" width="100%">
+<a href="https://github.com/M41NUL/MusicStudio/releases/latest"><img src="assets/poster.png" alt="Music Studio poster" width="100%"></a>
 
 </div>
 
@@ -52,19 +52,27 @@ Offline library · Online streaming · Dark, clean design</p>
 <div align="center">
 <table>
 <tr>
-<td align="center" width="50%"><img src="assets/screens/Home.png" alt="Home" width="100%"><br><b>Home</b></td>
-<td align="center" width="50%"><img src="assets/screens/Now-Playing.png" alt="Now Playing" width="100%"><br><b>Now Playing</b></td>
+<td align="center" width="33%"><img src="assets/screens/Home.png" alt="Home" width="100%"><br><b>Home</b></td>
+<td align="center" width="33%"><img src="assets/screens/Now-Playing.png" alt="Now Playing" width="100%"><br><b>Now Playing</b></td>
+<td align="center" width="33%"><img src="assets/screens/Favorites.png" alt="Favorites" width="100%"><br><b>Favorites</b></td>
 </tr>
 <tr>
-<td align="center"><img src="assets/screens/Library.png" alt="Library" width="100%"><br><b>Library</b></td>
-<td align="center"><img src="assets/screens/Favorites.png" alt="Favorites" width="100%"><br><b>Favorites</b></td>
+<td align="center" width="33%"><img src="assets/screens/Library-Songs.png" alt="Songs" width="100%"><br><b>Songs</b></td>
+<td align="center" width="33%"><img src="assets/screens/Library-Albums.png" alt="Albums" width="100%"><br><b>Albums</b></td>
+<td align="center" width="33%"><img src="assets/screens/Library-Artists.png" alt="Artists" width="100%"><br><b>Artists</b></td>
 </tr>
 <tr>
-<td align="center"><img src="assets/screens/Online.png" alt="Online" width="100%"><br><b>Online</b></td>
-<td align="center"><img src="assets/screens/Online-Menu.png" alt="Online menu" width="100%"><br><b>Online Menu</b></td>
+<td align="center" width="33%"><img src="assets/screens/New-Playlist.png" alt="New Playlist" width="100%"><br><b>New Playlist</b></td>
+<td align="center" width="33%"><img src="assets/screens/Playlist.png" alt="Playlist" width="100%"><br><b>Playlist</b></td>
+<td align="center" width="33%"><img src="assets/screens/Song-Options.png" alt="Song Options" width="100%"><br><b>Song Options</b></td>
 </tr>
 <tr>
-<td align="center" colspan="2"><img src="assets/screens/Library-Options.png" alt="Song options" width="50%"><br><b>Song Options</b></td>
+<td align="center" width="33%"><img src="assets/screens/Online.png" alt="Online" width="100%"><br><b>Online</b></td>
+<td align="center" width="33%"><img src="assets/screens/Online-Search.png" alt="Online Search" width="100%"><br><b>Online Search</b></td>
+<td align="center" width="33%"><img src="assets/screens/Online-Options.png" alt="Online Options" width="100%"><br><b>Online Options</b></td>
+</tr>
+<tr>
+<td align="center" colspan="3"><img src="assets/screens/Download.png" alt="Download" width="33%"><br><b>Download</b></td>
 </tr>
 </table>
 </div>
