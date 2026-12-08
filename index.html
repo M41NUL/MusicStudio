@@ -404,7 +404,7 @@ function renderVersions(rs){
 }
 (function(){var key='ms_rel',c=null;try{c=JSON.parse(sessionStorage.getItem(key)||'null')}catch(e){}
 if(c&&Date.now()-c.t<600000){renderVersions(c.rs);return}
-fetch('https://api.github.com/repos/M41NUL/MusicStudio/releases?per_page=100',{headers:{Accept:'application/vnd.github+json'}}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(rs){try{sessionStorage.setItem(key,JSON.stringify({rs:rs,t:Date.now()}))}catch(e){}renderVersions(rs)}).catch(function(){$('vg').innerHTML='<div class="vc lt"><div class="vt"><span><span class="vl">Version</span><span class="vn">Latest</span></span><span class="tag">Latest</span></div><div class="vm"><span>Newest stable release</span></div><a class="vd" href="'+LATEST+'"><svg viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg>Download</a></div>'})})();
+fetch('/api/releases').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){if(!Array.isArray(d))throw 0;return d}).catch(function(){return fetch('https://api.github.com/repos/M41NUL/MusicStudio/releases?per_page=100',{headers:{Accept:'application/vnd.github+json'}}).then(function(r){if(!r.ok)throw 0;return r.json()})}).then(function(rs){try{sessionStorage.setItem(key,JSON.stringify({rs:rs,t:Date.now()}))}catch(e){}renderVersions(rs)}).catch(function(){$('vg').innerHTML='<div class="vc lt"><div class="vt"><span><span class="vl">Version</span><span class="vn">Latest</span></span><span class="tag">Latest</span></div><div class="vm"><span>Newest stable release</span></div><a class="vd" href="'+LATEST+'"><svg viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg>Download</a></div>'})})();
 })();
 </script>
 </body>
