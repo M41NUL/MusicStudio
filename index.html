@@ -201,7 +201,7 @@ footer::before{content:"";position:absolute;left:50%;top:-1px;width:min(520px,70
 .steps li small{display:none}
 .vh{margin:34px 0 14px}
 .vg{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
-.vc{padding:16px;gap:10px;border-radius:18px}
+.vc{cursor:default;padding:16px;gap:10px;border-radius:18px}
 .vc .vn{font-size:20px}
 .vc .vd{padding:9px;font-size:12px}
 .vc .tag{font-size:9px;padding:3px 9px}
@@ -218,6 +218,16 @@ footer>.wrap{position:relative;z-index:1}
 .fc h4{display:flex;align-items:center;gap:8px}
 .fc h4::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--red)}
 .dl .btn svg,.fcta2 .btn svg,.fcta .btn svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;width:17px;height:17px}
+
+/* v4 */
+.cp .c2{display:block;gap:0}
+.cp .dev{display:inline;padding:0;border:0;border-radius:0;background:none;color:var(--tx);font-weight:600;border-bottom:1px solid rgba(255,90,95,.5);padding-bottom:1px;transition:color .2s,border-color .2s}
+.cp .dev:hover{color:var(--red);border-color:var(--red)}
+.cp .c2 b{font-weight:400;color:var(--mute)}
+.hl{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;max-width:640px;margin:0 auto 30px;color:var(--mute);font-size:14px;font-weight:500}
+.hl li{display:flex;align-items:center;gap:8px}
+.hl li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--red)}
+.vc:hover .vd{background:var(--card2);border-color:var(--line);color:inherit}.vc.lt:hover .vd{background:var(--red);border-color:var(--red);color:#fff}.vc:hover{transform:none;border-color:var(--line);background:var(--card)}.vc.lt:hover{border-color:var(--red);background:linear-gradient(160deg,rgba(255,90,95,.14),var(--card) 60%)}.vc a.vd{transition:background .2s,border-color .2s,transform .2s}.vc a.vd:hover{background:var(--red);border-color:var(--red);color:#fff;transform:translateY(-1px)}.vg{margin-top:22px}
 </style>
 </head>
 <body>
@@ -228,10 +238,9 @@ footer>.wrap{position:relative;z-index:1}
 </div></nav>
 
 <header class="hero" id="top"><div class="wrap">
-  <div class="badge"><i></i>Free · Android 8.0+</div>
   <h1>Music Studio</h1>
   <p class="sub">Your music, <em>online</em> and <em>offline</em>.</p>
-  <p class="sub2">A fast, minimal player with synced lyrics, equalizer and smart downloads.</p>
+  <ul class="hl"><li>Synced lyrics</li><li>5-band equalizer</li><li>Smart MP3 / FLAC downloads</li><li>Vinyl, turntable &amp; cassette player</li></ul>
   <div class="cta">
     <a class="btn red" href="#download"><svg viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg>Download APK</a>
     <a class="btn" href="#features">See features</a>
@@ -288,7 +297,6 @@ footer>.wrap{position:relative;z-index:1}
       <li><div><strong>Tap Install and enjoy</strong></div></li>
     </ol>
   </div>
-  <div class="vh rv"><div><div class="eyebrow">Versions</div><h3>Older releases</h3></div><p>Tap a card to get that version.</p></div>
   <div class="vg" id="vg"><div class="vs"></div><div class="vs"></div><div class="vs"></div></div>
 </div></section>
 
@@ -313,7 +321,7 @@ footer>.wrap{position:relative;z-index:1}
     <div class="fc"><h4>Get the app</h4><a href="https://github.com/M41NUL/MusicStudio/releases/latest/download/Music.Studio.apk">GitHub Releases</a><a href="https://apk-cloud.vercel.app/d/music-studio">ApkCloud</a><a href="https://github.com/M41NUL/MusicStudio" target="_blank" rel="noopener">Source code</a></div>
     <div class="fc"><h4>Legal</h4><a href="privacy/">Privacy Policy</a><a href="terms/">Terms &amp; Conditions</a><a href="mailto:devmainulislam@gmail.com">Contact</a></div>
   </div>
-  <div class="cp"><span>© <span id="yr">2026</span> Music Studio · All rights reserved</span><span class="c2">Designed &amp; developed with <svg class="hrt" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.7 5 6 5c2 0 3.3 1 4 2.2h4C14.7 6 16 5 18 5c3.3 0 5.1 3.4 3.6 6.8C19.5 16.4 12 21 12 21z"/></svg> by <a class="dev" href="https://github.com/M41NUL" target="_blank" rel="noopener">Mainul Islam</a></span></div>
+  <div class="cp"><span>© <span id="yr">2026</span> Music Studio · All rights reserved</span><span class="c2">Designed &amp; developed by <a class="dev" href="https://github.com/M41NUL" target="_blank" rel="noopener">Mainul Islam</a></span></div>
 </div><div class="wm" aria-hidden="true">Music Studio</div></footer>
 
 <script>
@@ -384,11 +392,11 @@ function renderVersions(rs){
     var name=esc((r.tag_name||r.name||'').replace(/^v/i,''));
     var d=r.published_at?new Date(r.published_at).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'';
         var tag=i===li?'<span class="tag">Latest</span>':(r.prerelease?'<span class="tag pre">Pre-release</span>':'');
-    return '<div class="vc'+(i===li?' lt':'')+'"><div class="vt"><span class="vn">v'+name+'</span>'+tag+'</div><div class="vm">'+(d?'<span>'+d+'</span>':'')+(apk&&apk.size?'<span>'+fmtSize(apk.size)+'</span>':'')+'</div><span class="vd">'+dIcon+'Download'+'</span><a class="ov" href="'+esc(href)+'" aria-label="Download version '+name+'"></a></div>'}).join('');
+    return '<div class="vc'+(i===li?' lt':'')+'"><div class="vt"><span class="vn">v'+name+'</span>'+tag+'</div><div class="vm">'+(d?'<span>'+d+'</span>':'')+(apk&&apk.size?'<span>'+fmtSize(apk.size)+'</span>':'')+'</div><a class="vd" href="'+esc(href)+'" aria-label="Download version '+name+'">'+dIcon+'Download</a></div>'}).join('');
 }
 (function(){var key='ms_rel',c=null;try{c=JSON.parse(sessionStorage.getItem(key)||'null')}catch(e){}
 if(c&&Date.now()-c.t<600000){renderVersions(c.rs);return}
-fetch('https://api.github.com/repos/M41NUL/MusicStudio/releases?per_page=100',{headers:{Accept:'application/vnd.github+json'}}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(rs){try{sessionStorage.setItem(key,JSON.stringify({rs:rs,t:Date.now()}))}catch(e){}renderVersions(rs)}).catch(function(){$('vg').innerHTML='<div class="vc lt"><div class="vt"><span class="vn">Latest</span><span class="tag">Latest</span></div><div class="vm"><span>Newest stable release</span></div><span class="vd">'+'<svg viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg>Download</span><a class="ov" href="'+LATEST+'" aria-label="Download latest"></a></div>'})})();
+fetch('https://api.github.com/repos/M41NUL/MusicStudio/releases?per_page=100',{headers:{Accept:'application/vnd.github+json'}}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(rs){try{sessionStorage.setItem(key,JSON.stringify({rs:rs,t:Date.now()}))}catch(e){}renderVersions(rs)}).catch(function(){$('vg').innerHTML='<div class="vc lt"><div class="vt"><span class="vn">Latest</span><span class="tag">Latest</span></div><div class="vm"><span>Newest stable release</span></div><a class="vd" href="'+LATEST+'"><svg viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg>Download</a></div>'})})();
 })();
 </script>
 </body>
