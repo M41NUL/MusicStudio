@@ -197,8 +197,8 @@ footer::before{content:"";position:absolute;left:50%;top:-1px;width:min(520px,70
 .dl h2{margin:8px 0 10px}
 .dl .lead{margin-bottom:20px}
 .steps{gap:10px}
-.steps li{padding:11px 14px;border-radius:14px}
-.steps li small{display:none}
+.steps li{padding:11px 14px;border-radius:14px;align-items:flex-start}.steps li::before{margin-top:1px}
+.steps li small{display:block;color:var(--mute);font-size:13px;line-height:1.4}
 .vh{margin:34px 0 14px}
 .vg{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
 .vc{cursor:default;padding:16px;gap:10px;border-radius:18px}
@@ -230,6 +230,8 @@ footer>.wrap{position:relative;z-index:1}
 .vc:hover .vd{background:var(--card2);border-color:var(--line);color:inherit}.vc.lt:hover .vd{background:var(--red);border-color:var(--red);color:#fff}.vc:hover{transform:none;border-color:var(--line);background:var(--card)}.vc.lt:hover{border-color:var(--red);background:linear-gradient(160deg,rgba(255,90,95,.14),var(--card) 60%)}.vc a.vd{transition:background .2s,border-color .2s,transform .2s}.vc a.vd:hover{background:var(--red);border-color:var(--red);color:#fff;transform:translateY(-1px)}.vg{margin-top:22px}
 .lv{display:flex;align-items:center;gap:8px;margin:-8px 0 18px;font-size:14px;color:var(--mute)}.lv::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--red)}.lv b{color:var(--tx);font-weight:700}
 .vh2{display:flex;align-items:center;gap:10px;margin:34px 0 0}.vh2 .eyebrow{font-size:13px;color:var(--tx)}
+.alt{display:inline-flex;align-items:center;gap:7px;margin-top:16px;font-size:13px;color:var(--mute);border-bottom:1px dashed #3a3f4b;padding-bottom:2px;transition:color .2s,border-color .2s}.alt:hover{color:var(--red);border-color:var(--red)}.alt svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.vc .vl{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-weight:700;display:block;margin-bottom:2px}.vc .vn{font-size:26px}
 </style>
 </head>
 <body>
@@ -290,13 +292,14 @@ footer>.wrap{position:relative;z-index:1}
       <div class="lv" id="lv" hidden>Latest version <b id="lvn"></b></div>
       <div class="cta" style="justify-content:flex-start">
         <a class="btn red" href="https://github.com/M41NUL/MusicStudio/releases/latest/download/Music.Studio.apk"><svg viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg>Download APK</a>
-        <a class="btn" href="https://apk-cloud.vercel.app/d/music-studio">ApkCloud</a>
-      </div>
+        </div>
+      <a class="alt" href="https://apk-cloud.vercel.app/d/music-studio" target="_blank" rel="noopener">Or download from ApkCloud <svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
     </div>
     <ol class="steps">
-      <li><div><strong>Download the APK</strong></div></li>
-      <li><div><strong>Allow “Install unknown apps” if asked</strong></div></li>
-      <li><div><strong>Tap Install and enjoy</strong></div></li>
+      <li><div><strong>Download the APK</strong><small>Tap Download APK above to get the latest version.</small></div></li>
+      <li><div><strong>Allow unknown apps</strong><small>If Android asks, enable “Install unknown apps” for your browser or file manager.</small></div></li>
+      <li><div><strong>Google Play Protect warning</strong><small>If Play Protect says “Blocked” or “Unrecognised app”, tap More details, then Install anyway.</small></div></li>
+      <li><div><strong>Install and enjoy</strong><small>Tap Install, open Music Studio and play.</small></div></li>
     </ol>
   </div>
   <div class="vh2"><div class="eyebrow">All versions</div></div>
@@ -395,12 +398,13 @@ function renderVersions(rs){
     var href=i===li?LATEST:(apk?apk.browser_download_url:r.html_url);
     var name=esc((r.tag_name||r.name||'').replace(/^v/i,''));
     var d=r.published_at?new Date(r.published_at).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'';
-        var tag=i===li?'<span class="tag">Latest</span>':(r.prerelease?'<span class="tag pre">Pre-release</span>':'');
-    return '<div class="vc'+(i===li?' lt':'')+'"><div class="vt"><span class="vn">v'+name+'</span>'+tag+'</div><div class="vm">'+(d?'<span>'+d+'</span>':'')+(apk&&apk.size?'<span>'+fmtSize(apk.size)+'</span>':'')+'</div><a class="vd" href="'+esc(href)+'" aria-label="Download version '+name+'">'+dIcon+'Download</a></div>'}).join('');
+        var bc=((r.body||'').match(/(?:version\s*code|build)\s*[:#]?\s*(\d+)/i)||[])[1];
+    var tag=i===li?'<span class="tag">Latest</span>':(r.prerelease?'<span class="tag pre">Pre-release</span>':'');
+    return '<div class="vc'+(i===li?' lt':'')+'"><div class="vt"><span><span class="vl">Version</span><span class="vn">'+name+'</span></span>'+tag+'</div><div class="vm">'+(d?'<span>'+d+'</span>':'')+(bc?'<span>Code '+bc+'</span>':'')+(apk&&apk.size?'<span>'+fmtSize(apk.size)+'</span>':'')+'</div><a class="vd" href="'+esc(href)+'" aria-label="Download version '+name+'">'+dIcon+'Download</a></div>'}).join('');
 }
 (function(){var key='ms_rel',c=null;try{c=JSON.parse(sessionStorage.getItem(key)||'null')}catch(e){}
 if(c&&Date.now()-c.t<600000){renderVersions(c.rs);return}
-fetch('https://api.github.com/repos/M41NUL/MusicStudio/releases?per_page=100',{headers:{Accept:'application/vnd.github+json'}}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(rs){try{sessionStorage.setItem(key,JSON.stringify({rs:rs,t:Date.now()}))}catch(e){}renderVersions(rs)}).catch(function(){$('vg').innerHTML='<div class="vc lt"><div class="vt"><span class="vn">Latest</span><span class="tag">Latest</span></div><div class="vm"><span>Newest stable release</span></div><a class="vd" href="'+LATEST+'"><svg viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg>Download</a></div>'})})();
+fetch('https://api.github.com/repos/M41NUL/MusicStudio/releases?per_page=100',{headers:{Accept:'application/vnd.github+json'}}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(rs){try{sessionStorage.setItem(key,JSON.stringify({rs:rs,t:Date.now()}))}catch(e){}renderVersions(rs)}).catch(function(){$('vg').innerHTML='<div class="vc lt"><div class="vt"><span><span class="vl">Version</span><span class="vn">Latest</span></span><span class="tag">Latest</span></div><div class="vm"><span>Newest stable release</span></div><a class="vd" href="'+LATEST+'"><svg viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg>Download</a></div>'})})();
 })();
 </script>
 </body>
