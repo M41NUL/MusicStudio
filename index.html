@@ -23,7 +23,7 @@ a{color:inherit;text-decoration:none}
 .dot::after{content:"";display:inline-block;width:.22em;height:.22em;background:var(--red);border-radius:50%;margin-left:.16em;vertical-align:.1em}
 .nd::after{display:none}
 .eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);font-weight:600}
-.eyebrow::after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--red);margin-left:8px;vertical-align:1px}
+.eyebrow::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--red);margin-right:8px;vertical-align:1px}
 h2{font-weight:800;font-size:clamp(28px,5vw,42px);line-height:1.1;letter-spacing:-.025em;margin:10px 0 34px}
 
 /* nav */
@@ -228,6 +228,8 @@ footer>.wrap{position:relative;z-index:1}
 .hl li{display:flex;align-items:center;gap:8px}
 .hl li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--red)}
 .vc:hover .vd{background:var(--card2);border-color:var(--line);color:inherit}.vc.lt:hover .vd{background:var(--red);border-color:var(--red);color:#fff}.vc:hover{transform:none;border-color:var(--line);background:var(--card)}.vc.lt:hover{border-color:var(--red);background:linear-gradient(160deg,rgba(255,90,95,.14),var(--card) 60%)}.vc a.vd{transition:background .2s,border-color .2s,transform .2s}.vc a.vd:hover{background:var(--red);border-color:var(--red);color:#fff;transform:translateY(-1px)}.vg{margin-top:22px}
+.lv{display:flex;align-items:center;gap:8px;margin:-8px 0 18px;font-size:14px;color:var(--mute)}.lv::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--red)}.lv b{color:var(--tx);font-weight:700}
+.vh2{display:flex;align-items:center;gap:10px;margin:34px 0 0}.vh2 .eyebrow{font-size:13px;color:var(--tx)}
 </style>
 </head>
 <body>
@@ -240,7 +242,6 @@ footer>.wrap{position:relative;z-index:1}
 <header class="hero" id="top"><div class="wrap">
   <h1>Music Studio</h1>
   <p class="sub">Your music, <em>online</em> and <em>offline</em>.</p>
-  <ul class="hl"><li>Synced lyrics</li><li>5-band equalizer</li><li>Smart MP3 / FLAC downloads</li><li>Vinyl, turntable &amp; cassette player</li></ul>
   <div class="cta">
     <a class="btn red" href="#download"><svg viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg>Download APK</a>
     <a class="btn" href="#features">See features</a>
@@ -286,6 +287,7 @@ footer>.wrap{position:relative;z-index:1}
       <div class="eyebrow">Download</div>
       <h2>Get Music Studio</h2>
       <p class="lead">Free APK for Android 8.0 and above.</p>
+      <div class="lv" id="lv" hidden>Latest version <b id="lvn"></b></div>
       <div class="cta" style="justify-content:flex-start">
         <a class="btn red" href="https://github.com/M41NUL/MusicStudio/releases/latest/download/Music.Studio.apk"><svg viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg>Download APK</a>
         <a class="btn" href="https://apk-cloud.vercel.app/d/music-studio">ApkCloud</a>
@@ -297,6 +299,7 @@ footer>.wrap{position:relative;z-index:1}
       <li><div><strong>Tap Install and enjoy</strong></div></li>
     </ol>
   </div>
+  <div class="vh2"><div class="eyebrow">All versions</div></div>
   <div class="vg" id="vg"><div class="vs"></div><div class="vs"></div><div class="vs"></div></div>
 </div></section>
 
@@ -384,6 +387,7 @@ function renderVersions(rs){
   var g=$('vg');rs=rs.filter(function(r){return !r.draft});
   if(!rs.length){g.innerHTML='';return}
   var n=0,li=-1;rs.forEach(function(r,i){(r.assets||[]).forEach(function(a){n+=a.download_count||0});if(li<0&&!r.prerelease)li=i});
+  if(li>=0){$('lvn').textContent='v'+String(rs[li].tag_name||rs[li].name||'').replace(/^v/i,'');$('lv').hidden=false}
   window.GH_DL=n;var dn=document.querySelector('#stats [data-k=downloads]');if(dn&&window.STATS_READY&&!STATS_API)countTo(dn,n);
   var dIcon='<svg viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg>';
   g.innerHTML=rs.map(function(r,i){
