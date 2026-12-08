@@ -9,7 +9,7 @@ Offline library · Online streaming · Dark, clean design</p>
 <a href="https://github.com/M41NUL/MusicStudio/releases/latest"><img src="https://img.shields.io/github/v/release/M41NUL/MusicStudio?style=flat-square&label=Version&color=ff5a5f" alt="Version"></a>
 <img src="https://img.shields.io/github/downloads/M41NUL/MusicStudio/total?style=flat-square&label=Downloads&color=0f1014" alt="Downloads">
 <img src="https://img.shields.io/github/stars/M41NUL/MusicStudio?style=flat-square&label=Stars&color=0f1014" alt="Stars">
-<img src="https://img.shields.io/badge/Platform-Android-0f1014?style=flat-square&logo=android&logoColor=3ddc84" alt="Android">
+<img src="https://img.shields.io/badge/Android-8.0%2B-0f1014?style=flat-square&logo=android&logoColor=3ddc84" alt="Android 8.0+">
 </p>
 
 <a href="https://github.com/M41NUL/MusicStudio/releases/latest/download/Music.Studio.apk"><img src="https://img.shields.io/badge/Download_APK-ff5a5f?style=for-the-badge&logo=android&logoColor=white" alt="Download APK"></a>
@@ -17,15 +17,6 @@ Offline library · Online streaming · Dark, clean design</p>
 <br><br>
 
 <img src="assets/overview.png" alt="Music Studio overview" width="100%">
-
-<br>
-
-<p>
-<a href="#-features"><b>Features</b></a> &nbsp;•&nbsp;
-<a href="#-screenshots"><b>Screenshots</b></a> &nbsp;•&nbsp;
-<a href="#-download"><b>Download</b></a> &nbsp;•&nbsp;
-<a href="#-developer"><b>Developer</b></a>
-</p>
 
 </div>
 
@@ -37,15 +28,20 @@ Offline library · Online streaming · Dark, clean design</p>
 
 | Feature | What you get |
 |:--|:--|
-| 🎵 **Offline library** | Songs, Albums, Artists, Playlists |
-| 🌐 **Online streaming** | Search and play instantly |
-| ⬇️ **Downloads** | Save tracks for offline |
-| ❤️ **Favorites** | All, Offline and Online |
-| 🎚️ **Equalizer** | Audio effects and curves |
-| ⏱️ **Sleep timer** | Auto stop playback |
-| 📝 **Synced lyrics** | Follow along in the player |
-| 🔀 **Queue control** | Shuffle, repeat, play next |
-| 🌙 **Dark design** | Minimal and easy on the eyes |
+| 🎵 **Offline + Online** | Your library and unlimited streaming in one app |
+| 🔍 **Smart discovery** | Top charts, picks for you, search history |
+| ⬇️ **Smart downloads** | Save as MP3 or FLAC with cover art and lyrics |
+| 📝 **Synced lyrics** | Karaoke-style lyrics with manual sync |
+| 🎚️ **Pro audio** | 5-band equalizer, bass boost, 3D surround, volume boost |
+| 🔁 **Speed + A-B loop** | Fine speed tune and range looper |
+| ♾️ **Gapless playback** | No silence between tracks |
+| 💿 **3 player styles** | Vinyl, Turntable and Cassette |
+| 📱 **Home widgets** | Compact, slim bar and full player card |
+| 📊 **Listening stats** | Today, this week and all-time insights |
+| 📂 **Playlists + folders** | Smart playlists, folder browsing, M3U / JSON import and export |
+| ✏️ **Tag editor** | Edit metadata, view file specs, set as ringtone |
+| ⏱️ **Sleep timer** | Custom time or end of current track |
+| 🌓 **Light + Dark theme** | With haptics and swipe-to-skip artwork |
 
 </div>
 
@@ -90,6 +86,34 @@ Offline library · Online streaming · Dark, clean design</p>
 1. Download the APK file.
 2. Open it and allow **Install unknown apps** if asked.
 3. Tap **Install** and enjoy your music.
+
+---
+
+## 🤖 Android Compatibility
+
+| Android Version | Status |
+|:--|:--|
+| Android 15+ | 🟢 Compatible |
+| Android 14 | 💎 Perfect |
+| Android 13 | 💎 Perfect |
+| Android 12 / 12L | 💎 Perfect |
+| Android 11 | 🟢 Compatible |
+| Android 10 | 🟢 Compatible |
+| Android 9 | 🔵 Supported |
+| Android 8.1 | 🔵 Supported |
+| Android 8.0 | 🔵 Minimum |
+| Android 7.1 or older | ❌ Not Supported |
+
+### Device & System Support
+
+| Category | Details |
+|:--|:--|
+| Minimum Android | 8.0 (Oreo) |
+| Built for | Android 14 |
+| App size | 14.6 MB |
+| Offline music | Works without internet |
+| Online streaming | Needs internet |
+| Permissions | Audio, Notifications, Internet |
 
 ---
 
