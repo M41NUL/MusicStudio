@@ -97,18 +97,7 @@ section{padding:84px 0}
 .steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;font-size:14px}
 .count{display:flex;align-items:baseline;gap:10px;margin-top:22px;color:var(--mute);font-size:14px}.count b{font-weight:800;font-size:32px;line-height:1;color:var(--tx);letter-spacing:-.02em}
 
-.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.st{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:2px}
-.st i{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:rgba(255,90,95,.12);margin-bottom:10px}
-.st i svg{width:20px;height:20px;stroke:var(--red);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.st b{font-size:clamp(26px,4.4vw,38px);font-weight:800;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}
-.st span{color:var(--mute);font-size:13.5px}
-.f{padding:24px}.f i{width:46px;height:46px}.f:hover{background:var(--card2)}
-.bt{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:999px;padding:8px 16px;font-size:13px;font-weight:600;cursor:pointer;transition:background .2s}
-.bt:hover{background:var(--card2)}.bt svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.cp{align-items:center}.cp .cl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
-@media(max-width:560px){.sg{grid-template-columns:1fr}.st{flex-direction:row;align-items:center;gap:14px;padding:16px 18px}.st i{margin:0}.st b{margin-left:auto;order:3}.cp{flex-direction:column;align-items:flex-start}}
-footer{margin-top:30px
+/* footer */
 .soc{display:flex;gap:10px}
 .soc a{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;transition:background .2s,transform .2s}
 .soc a:hover{background:var(--red);border-color:var(--red);transform:translateY(-2px)}
@@ -134,10 +123,54 @@ footer::before{content:"";position:absolute;left:50%;top:-1px;width:min(520px,70
 .fc h4{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--tx);margin-bottom:16px}
 .fc a{display:block;color:var(--mute);font-size:14px;margin-bottom:11px;transition:color .2s}
 .fc a:hover{color:var(--red)}
-.cp{margin-top:44px;border-top:1px solid var(--line);padding-top:22px;color:var(--mute);font-size:13px;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
-.cp a{color:var(--tx)}.cp a:hover{color:var(--red)}
 @media(max-width:820px){.fg{grid-template-columns:1fr 1fr}.fb{grid-column:1/-1}.links a:not(.btn){display:none}.dl{grid-template-columns:1fr}.ph.l{transform:translateX(-112%) rotate(-7deg)}.ph.r{transform:translateX(12%) rotate(7deg)}section{padding:64px 0}.trk{padding-inline:calc(50vw - 115px)}.sl{flex-basis:230px}.sl .ph{width:230px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+
+/* footer v2 */
+.cp{margin-top:44px;border-top:1px solid var(--line);padding-top:24px;color:var(--mute);font-size:13px;display:flex;flex-wrap:wrap;gap:14px 24px;justify-content:space-between;align-items:center}
+.cp .dev{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--tx);font-weight:600;transition:border-color .2s,background .2s}
+.cp .dev:hover{border-color:var(--red);color:var(--tx)}
+.cp .c2{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cp .hrt{width:14px;height:14px;fill:var(--red);flex:none}
+.homebtn{display:inline-flex;align-items:center;gap:8px;margin:0 0 20px;padding:11px 20px;border-radius:999px;background:var(--red);color:#fff;font-weight:700;font-size:13px;letter-spacing:.07em;text-transform:uppercase;box-shadow:0 10px 30px -10px rgba(255,90,95,.6);transition:transform .2s,background .2s}
+.homebtn:hover{transform:translateY(-2px);background:#ff6f73}
+.homebtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:560px){.cp{justify-content:center;text-align:center;flex-direction:column}}
+
+/* stats */
+#stats{padding-top:30px}
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.sc{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:6px;position:relative;overflow:hidden}
+.sc::after{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;background:radial-gradient(circle,rgba(255,90,95,.16),transparent 70%)}
+.sc .si{width:44px;height:44px;border-radius:14px;background:rgba(255,90,95,.12);display:grid;place-items:center;margin-bottom:10px}
+.sc .si svg{width:22px;height:22px;fill:none;stroke:var(--red);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sc b{font-size:clamp(30px,5vw,42px);font-weight:800;letter-spacing:-.025em;line-height:1}
+.sc span{color:var(--mute);font-size:14px}
+.sn{margin-top:14px;font-size:12px;color:var(--mute);text-align:center}
+/* download v2 */
+.steps li{align-items:flex-start}
+.steps li div{display:grid;gap:2px}
+.steps li strong{font-size:15px}
+.steps li small{color:var(--mute);font-size:13px}
+.vh{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:56px 0 18px;flex-wrap:wrap}
+.vh h3{font-size:clamp(22px,3.4vw,30px);letter-spacing:-.02em;font-weight:800}
+.vh p{color:var(--mute);font-size:14px}
+.vg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.vc{display:flex;flex-direction:column;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;transition:transform .2s,border-color .2s,background .2s;cursor:pointer;position:relative}
+.vc:hover{transform:translateY(-3px);border-color:rgba(255,90,95,.6);background:var(--card2)}
+.vc.lt{border-color:var(--red);background:linear-gradient(160deg,rgba(255,90,95,.14),var(--card) 60%)}
+.vc .vt{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.vc .vn{font-size:24px;font-weight:800;letter-spacing:-.02em}
+.vc .tag{font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--red);color:#fff}
+.vc .tag.pre{background:#3a3f4b}
+.vc .vm{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--mute);font-size:13px}
+.vc .vd{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:8px;padding:11px;border-radius:999px;background:var(--card2);border:1px solid var(--line);font-weight:700;font-size:13px;letter-spacing:.07em;text-transform:uppercase}
+.vc.lt .vd,.vc:hover .vd{background:var(--red);border-color:var(--red);color:#fff}
+.vc .vd svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.vc a.ov{position:absolute;inset:0;border-radius:22px}
+.vs{height:150px;border-radius:22px;background:linear-gradient(90deg,var(--card),var(--card2),var(--card));background-size:200% 100%;animation:sh 1.4s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+@media(max-width:820px){.sg{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -157,12 +190,6 @@ footer::before{content:"";position:absolute;left:50%;top:-1px;width:min(520px,70
   </div>
 </div></header>
 
-<section id="stats" style="padding-top:8px"><div class="wrap"><div class="sg">
-  <div class="st"><i><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm14 10v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></i><b data-k="users">—</b><span>Total users</span></div>
-  <div class="st"><i><svg viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg></i><b data-k="downloads">—</b><span>Downloads</span></div>
-  <div class="st"><i><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12zm11 3a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg></i><b data-k="visitors">—</b><span>Site visitors</span></div>
-</div></div></section>
-
 <section id="features"><div class="wrap">
   <div class="eyebrow rv">Features</div>
   <h2 class="rv">Everything you need</h2>
@@ -181,23 +208,35 @@ footer::before{content:"";position:absolute;left:50%;top:-1px;width:min(520px,70
   </div>
 </section>
 
+<section id="stats"><div class="wrap">
+  <div class="sg rv">
+    <div class="sc"><div class="si"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c2 .6 3.3 2.3 3.5 5.2"/></svg></div><b data-k="users">0</b><span>Active users</span></div>
+    <div class="sc"><div class="si"><svg viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg></div><b data-k="downloads">0</b><span>Total downloads</span></div>
+    <div class="sc"><div class="si"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div><b data-k="visitors">0</b><span>Site visitors</span></div>
+  </div>
+  <p class="sn" id="sn">Preview numbers · live stats coming soon</p>
+</div></section>
+
 <section id="download"><div class="wrap">
   <div class="dl rv">
     <div>
       <div class="eyebrow">Download</div>
       <h2>Get Music Studio</h2>
-      <p class="lead">Free APK for Android 8.0 and above. Choose where to download from.</p>
+      <p class="lead">Free APK for Android 8.0 and above. Always grab the latest, or pick any earlier version below.</p>
       <div class="cta" style="justify-content:flex-start">
-        <a class="btn red" href="/download">Download APK</a>
-        <a class="btn" data-dl="apkcloud" href="https://apk-cloud.vercel.app/d/music-studio">ApkCloud</a>
+        <a class="btn red" href="https://github.com/M41NUL/MusicStudio/releases/latest/download/Music.Studio.apk">Download APK</a>
+        <a class="btn" href="https://apk-cloud.vercel.app/d/music-studio">ApkCloud</a>
       </div>
+      <div class="count" id="cnt" hidden><b id="cn">0</b><span>downloads on GitHub</span></div>
     </div>
     <ol class="steps">
-      <li>Download the APK file</li>
-      <li>Open it and allow “Install unknown apps” if asked</li>
-      <li>Tap Install and enjoy your music</li>
+      <li><div><strong>Download the APK</strong><small>Tap Download APK or choose a version below</small></div></li>
+      <li><div><strong>Allow installation</strong><small>Enable “Install unknown apps” if Android asks</small></div></li>
+      <li><div><strong>Install and enjoy</strong><small>Open the file, tap Install, and play your music</small></div></li>
     </ol>
   </div>
+  <div class="vh rv"><div><div class="eyebrow">Versions</div><h3>All releases</h3></div><p>Tap a card to download that version.</p></div>
+  <div class="vg" id="vg"><div class="vs"></div><div class="vs"></div><div class="vs"></div></div>
 </div></section>
 
 <footer><div class="wrap">
@@ -213,14 +252,11 @@ footer::before{content:"";position:absolute;left:50%;top:-1px;width:min(520px,70
     <a href="mailto:devmainulislam@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24"><path d="M2 5.5A1.5 1.5 0 0 1 3.5 4h17A1.5 1.5 0 0 1 22 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5zm2 .9v.2l8 5.3 8-5.3v-.2l-.1-.1H4.1zm16 3.2l-8 5.3-8-5.3v8.9h16z"/></svg></a>
   </div>
     </div>
-    <div class="fc"><h4>Explore</h4><a href="#features">Features</a><a href="#screens">Screens</a><a href="#download">Download</a></div>
-    <div class="fc"><h4>Get the app</h4><a href="/download">GitHub Releases</a><a data-dl="apkcloud" href="https://apk-cloud.vercel.app/d/music-studio">ApkCloud</a><a href="https://github.com/M41NUL/MusicStudio" target="_blank" rel="noopener">Source code</a></div>
+    <div class="fc"><h4>Explore</h4><a href="#top">Home</a><a href="#features">Features</a><a href="#screens">Screens</a><a href="#download">Download</a></div>
+    <div class="fc"><h4>Get the app</h4><a href="https://github.com/M41NUL/MusicStudio/releases/latest/download/Music.Studio.apk">GitHub Releases</a><a href="https://apk-cloud.vercel.app/d/music-studio">ApkCloud</a><a href="https://github.com/M41NUL/MusicStudio" target="_blank" rel="noopener">Source code</a></div>
     <div class="fc"><h4>Legal</h4><a href="privacy/">Privacy Policy</a><a href="terms/">Terms &amp; Conditions</a><a href="mailto:devmainulislam@gmail.com">Contact</a></div>
   </div>
-  <div class="cp">
-    <div class="cl"><span>© <span id="yr">2026</span> Music Studio. All rights reserved.</span><a href="privacy">Privacy</a><a href="terms">Terms</a><span>v1.0.0 · Android 8.0+</span></div>
-    <div class="cl"><span>Designed &amp; developed by <a href="https://github.com/M41NUL" target="_blank" rel="noopener">Mainul Islam</a></span><a class="bt" href="#top"><svg viewBox="0 0 24 24"><path d="M12 19V5m-6 6l6-6 6 6"/></svg>Top</a></div>
-  </div>
+  <div class="cp"><span>© <span id="yr">2026</span> Music Studio · All rights reserved</span><span class="c2">Designed &amp; developed with <svg class="hrt" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.7 5 6 5c2 0 3.3 1 4 2.2h4C14.7 6 16 5 18 5c3.3 0 5.1 3.4 3.6 6.8C19.5 16.4 12 21 12 21z"/></svg> by <a class="dev" href="https://github.com/M41NUL" target="_blank" rel="noopener">Mainul Islam</a></span></div>
 </div></footer>
 
 <script>
@@ -267,13 +303,36 @@ $('yr').textContent=new Date().getFullYear();
 var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});
 document.querySelectorAll('.rv').forEach(function(el,i){el.style.transitionDelay=(i%4)*60+'ms';io.observe(el)});
 
-
-function vid(){try{var v=localStorage.getItem('ms_vid');if(!v){v=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now().toString(36));localStorage.setItem('ms_vid',v)}return v}catch(e){return null}}
-function post(b){try{return fetch('/api/track',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b),keepalive:true})}catch(e){return Promise.resolve()}}
-function num(el,n){var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;if(rm){el.textContent=n.toLocaleString();return}var s=performance.now();(function f(t){var p=Math.min((t-s)/900,1);el.textContent=Math.round(n*(1-Math.pow(1-p,3))).toLocaleString();if(p<1)requestAnimationFrame(f)})(s)}
-var seen=false;try{seen=sessionStorage.getItem('ms_seen')}catch(e){}
-(seen?Promise.resolve():post({type:'visit',id:vid()})).then(function(){try{sessionStorage.setItem('ms_seen','1')}catch(e){}return fetch('/api/stats')}).then(function(r){return r.json()}).then(function(d){if(!d.ok)return;document.querySelectorAll('[data-k]').forEach(function(el){num(el,d[el.dataset.k]||0)})}).catch(function(){});
-document.addEventListener('click',function(e){var a=e.target.closest('[data-dl]');if(a)post({type:'download'})});
+var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function showCount(n){var c=$('cnt'),el=$('cn');c.hidden=false;if(reduce){el.textContent=n.toLocaleString();return}var s=performance.now();(function step(now){var p=Math.min((now-s)/900,1);el.textContent=Math.round(n*(1-Math.pow(1-p,3))).toLocaleString();if(p<1)requestAnimationFrame(step)})(s)}
+var LATEST='https://github.com/M41NUL/MusicStudio/releases/latest/download/Music.Studio.apk';
+/* Stats: set STATS_API to a JSON endpoint returning {users,downloads,visitors} once the database is ready */
+var STATS_API='',DEMO={users:1250,downloads:3480,visitors:12900};
+function countTo(el,n){if(reduce){el.textContent=n.toLocaleString();return}var s=performance.now();(function step(now){var p=Math.min((now-s)/1100,1);el.textContent=Math.round(n*(1-Math.pow(1-p,3))).toLocaleString();if(p<1)requestAnimationFrame(step)})(s)}
+function setStats(d,live){document.querySelectorAll('#stats [data-k]').forEach(function(el){countTo(el,+d[el.dataset.k]||0)});if(live)$('sn').hidden=true}
+var sio=new IntersectionObserver(function(en){if(!en[0].isIntersecting)return;sio.disconnect();
+if(STATS_API){fetch(STATS_API).then(function(r){return r.json()}).then(function(d){setStats(d,true)}).catch(function(){setStats(DEMO,false)})}else setStats(DEMO,false)},{threshold:.3});
+sio.observe($('stats'));
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function fmtSize(b){return b?(b/1048576).toFixed(1)+' MB':''}
+function renderVersions(rs){
+  var g=$('vg');rs=rs.filter(function(r){return !r.draft});
+  if(!rs.length){g.innerHTML='';return}
+  var n=0,li=-1;rs.forEach(function(r,i){(r.assets||[]).forEach(function(a){n+=a.download_count||0});if(li<0&&!r.prerelease)li=i});
+  showCount(n);
+  var dIcon='<svg viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg>';
+  g.innerHTML=rs.map(function(r,i){
+    var apk=(r.assets||[]).filter(function(a){return /\.apk$/i.test(a.name)})[0];
+    var href=i===li?LATEST:(apk?apk.browser_download_url:r.html_url);
+    var name=esc((r.tag_name||r.name||'').replace(/^v/i,''));
+    var d=r.published_at?new Date(r.published_at).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'';
+    var dc=apk?apk.download_count:0;
+    var tag=i===li?'<span class="tag">Latest</span>':(r.prerelease?'<span class="tag pre">Pre-release</span>':'');
+    return '<div class="vc'+(i===li?' lt':'')+'"><div class="vt"><span class="vn">v'+name+'</span>'+tag+'</div><div class="vm">'+(d?'<span>'+d+'</span>':'')+(apk&&apk.size?'<span>'+fmtSize(apk.size)+'</span>':'')+'<span>'+dc.toLocaleString()+' downloads</span></div><span class="vd">'+dIcon+(i===li?'Download latest':'Download')+'</span><a class="ov" href="'+esc(href)+'" aria-label="Download version '+name+'"></a></div>'}).join('');
+}
+(function(){var key='ms_rel',c=null;try{c=JSON.parse(sessionStorage.getItem(key)||'null')}catch(e){}
+if(c&&Date.now()-c.t<600000){renderVersions(c.rs);return}
+fetch('https://api.github.com/repos/M41NUL/MusicStudio/releases?per_page=100',{headers:{Accept:'application/vnd.github+json'}}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(rs){try{sessionStorage.setItem(key,JSON.stringify({rs:rs,t:Date.now()}))}catch(e){}renderVersions(rs)}).catch(function(){$('vg').innerHTML='<div class="vc lt"><div class="vt"><span class="vn">Latest</span><span class="tag">Latest</span></div><div class="vm"><span>Newest stable release</span></div><span class="vd">'+'<svg viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg>Download latest</span><a class="ov" href="'+LATEST+'" aria-label="Download latest"></a></div>'})})();
 })();
 </script>
 </body>
