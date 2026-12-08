@@ -1,5 +1,4 @@
 {
   "cleanUrls": true,
-  "trailingSlash": false,
-  "rewrites": [{ "source": "/download", "destination": "/api/download" }]
+  "trailingSlash": false
 }
