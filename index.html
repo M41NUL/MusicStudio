@@ -376,7 +376,7 @@ var LATEST='https://github.com/M41NUL/MusicStudio/releases/latest/download/Music
 var STATS={downloads:null,visitors:null},STATS_SHOWN=0;
 function countTo(el,n){if(reduce){el.textContent=n.toLocaleString();return}var s=performance.now();(function step(now){var p=Math.min((now-s)/1100,1);el.textContent=Math.round(n*(1-Math.pow(1-p,3))).toLocaleString();if(p<1)requestAnimationFrame(step)})(s)}
 function showStat(k){if(!STATS_SHOWN)return;var el=document.querySelector('#stats [data-k='+k+']');if(!el)return;if(STATS[k]==null){el.textContent='\u2014';return}countTo(el,STATS[k])}
-function setStat(k,n){STATS[k]=n;showStat(k)}
+function setStat(k,n){if(STATS[k]===n&&n!=null)return;STATS[k]=n;showStat(k)}
 (function(){var id='';try{id=localStorage.getItem('ms_vid')||'';if(!/^[a-zA-Z0-9-]{8,64}$/.test(id)){id=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,12);localStorage.setItem('ms_vid',id)}}catch(e){}
 var sent=false;try{sent=sessionStorage.getItem('ms_vs')==='1'}catch(e){}
 var go=function(){fetch('/api/stats',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){if(d&&d.ok)setStat('visitors',+d.visitors||0);else setStat('visitors',null)}).catch(function(){setStat('visitors',null)})};
@@ -404,9 +404,19 @@ function renderVersions(rs){
   g.innerHTML=rows.join('')+(rs.length>SHOW?'<button class="vmore" id="vmore" type="button">Show older versions</button>':'');
   var mb=$('vmore');if(mb)mb.onclick=function(){g.querySelectorAll('.vr[hidden]').forEach(function(x){x.hidden=false});mb.remove()};
 }
-(function(){var key='ms_rel',c=null;try{c=JSON.parse(sessionStorage.getItem(key)||'null')}catch(e){}
-if(c&&Date.now()-c.t<600000){renderVersions(c.rs);return}
-fetch('/api/releases').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){if(!Array.isArray(d))throw 0;return d}).catch(function(){return fetch('https://api.github.com/repos/M41NUL/MusicStudio/releases?per_page=100',{headers:{Accept:'application/vnd.github+json'}}).then(function(r){if(!r.ok)throw 0;return r.json()})}).then(function(rs){try{sessionStorage.setItem(key,JSON.stringify({rs:rs,t:Date.now()}))}catch(e){}renderVersions(rs)}).catch(function(){$('vg').innerHTML='<div class="vr lt"><div><div class="vn">Latest<span class="tag">Latest</span></div><div class="vm"><span>Newest stable release</span><span>Android 8.0+</span></div></div><a class="vd" href="'+LATEST+'" aria-label="Download latest version"><svg viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg></a></div>'})})();
+(function(){var key='ms_rel',last='',busy=false;
+var GH='https://api.github.com/repos/M41NUL/MusicStudio/releases?per_page=100';
+function get(u,o){return fetch(u,o).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){if(!Array.isArray(d))throw 0;return d})}
+function paint(rs){var j=JSON.stringify(rs);if(j===last)return;var open=!!last&&!$('vmore');renderVersions(rs);last=j;if(open&&$('vmore'))$('vmore').click()}
+function fail(){if(last)return;var c=null;try{c=JSON.parse(localStorage.getItem(key)||'null')}catch(e){}
+if(c){paint(c);return}
+$('vg').innerHTML='<div class="vr lt"><div><div class="vn">Latest<span class="tag">Latest</span></div><div class="vm"><span>Newest stable release</span><span>Android 8.0+</span></div></div><a class="vd" href="'+LATEST+'" aria-label="Download latest version"><svg viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg></a></div>'}
+function load(){if(busy)return;busy=true;
+get('/api/releases',{cache:'no-store'}).catch(function(){return get(GH,{headers:{Accept:'application/vnd.github+json'},cache:'no-store'})}).then(function(rs){try{localStorage.setItem(key,JSON.stringify(rs))}catch(e){}paint(rs)}).catch(fail).then(function(){busy=false})}
+load();
+setInterval(function(){if(!document.hidden)load()},60000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)load()});
+window.addEventListener('pageshow',function(e){if(e.persisted)load()})})();
 })();
 </script>
 </body>
