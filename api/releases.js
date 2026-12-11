@@ -5,12 +5,12 @@ module.exports = async (req, res) => {
     const r = await fetch('https://api.github.com/repos/M41NUL/MusicStudio/releases?per_page=100', { headers });
     if (!r.ok) throw new Error('GitHub ' + r.status);
     const data = await r.json();
-    const out = data.map((x) => ({
+    const out = data.filter((x) => !x.draft).map((x) => ({
       tag_name: x.tag_name, name: x.name, draft: x.draft, prerelease: x.prerelease,
       published_at: x.published_at, html_url: x.html_url, body: (x.body || '').slice(0, 500),
       assets: (x.assets || []).map((a) => ({ name: a.name, size: a.size, download_count: a.download_count, browser_download_url: a.browser_download_url })),
     }));
-    res.setHeader('Cache-Control', 's-maxage=300, stale-while-revalidate=3600');
+    res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=60, must-revalidate');
     res.status(200).json(out);
   } catch (e) {
     res.status(502).json({ error: String(e.message || e) });
