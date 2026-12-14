@@ -194,10 +194,11 @@ footer>.wrap{position:relative;z-index:1}
 .vg{display:flex;flex-direction:column;gap:10px;margin-top:18px;max-width:760px}
 .vr{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 14px 14px 18px}
 .vr.lt{border-color:var(--red);background:linear-gradient(160deg,rgba(255,90,95,.12),var(--card) 60%)}
-.vr .vn{font-size:19px;font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+.vr .vn{font-size:19px;font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap}
 .vr .tag{font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--red);color:#fff}
 .vr .tag.pre{background:#3a3f4b}
 .vr .vm{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--mute);font-size:13px;margin-top:4px}
+.vr .vc{color:var(--tx);font-size:13px;font-weight:700;margin-top:6px}
 .vr .vd{margin-left:auto;flex:none;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--card2);border:1px solid var(--line);color:var(--tx);transition:background .2s,border-color .2s,transform .2s}
 .vr .vd:hover,.vr.lt .vd{background:var(--red);border-color:var(--red);color:#fff}
 .vr .vd:hover{transform:translateY(-1px)}
@@ -215,7 +216,7 @@ footer>.wrap{position:relative;z-index:1}
 .cpr .s{background:rgba(124,180,251,.14);color:#7cb4fb}
 .cpr .c{background:rgba(245,194,107,.14);color:#f5c26b}
 .cpr .x{background:rgba(146,152,165,.14);color:var(--mute)}
-@media(max-width:560px){.cpr{padding:12px 16px}.cpr b{min-width:88px;font-size:14px}.cpr span{font-size:13px}.vr{padding:12px 12px 12px 14px}.vr .vn{font-size:17px}}
+@media(max-width:560px){.cpr{padding:12px 16px}.cpr b{min-width:88px;font-size:14px}.cpr span{font-size:13px}.vr{padding:12px 12px 12px 14px}.vr .vn{font-size:16px}}
 </style>
 </head>
 <body>
@@ -395,12 +396,13 @@ function renderVersions(rs){
   var dIcon='<svg viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg>',SHOW=4;
   var rows=rs.map(function(r,i){
     var apk=(r.assets||[]).filter(function(a){return /\.apk$/i.test(a.name)})[0];
+    var dc=(r.assets||[]).reduce(function(s,a){return s+(/\.apk$/i.test(a.name)?a.download_count||0:0)},0);
     var href=i===li?LATEST:(apk?apk.browser_download_url:r.html_url);
     var name=esc((r.tag_name||r.name||'').replace(/^v/i,''));
     var d=r.published_at?new Date(r.published_at).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}):'';
     var av=((r.body||'').match(/android\s*(\d+(?:\.\d+)?)\s*\+/i)||[])[1];av=av?(av.indexOf('.')<0?av+'.0':av):'8.0';
     var tag=i===li?'<span class="tag">Latest</span>':(r.prerelease?'<span class="tag pre">Beta</span>':'');
-    return '<div class="vr'+(i===li?' lt':'')+'"'+(i>=SHOW?' hidden':'')+'><div><div class="vn">v'+name+tag+'</div><div class="vm">'+(d?'<span>'+d+'</span>':'')+(apk&&apk.size?'<span>'+fmtSize(apk.size)+'</span>':'')+'<span>Android '+esc(av)+'+</span></div></div><a class="vd" href="'+esc(href)+'" aria-label="Download version '+name+'">'+dIcon+'</a></div>'});
+    return '<div class="vr'+(i===li?' lt':'')+'"'+(i>=SHOW?' hidden':'')+'><div><div class="vn">Music Studio v'+name+tag+'</div><div class="vm">'+(d?'<span>'+d+'</span>':'')+(apk&&apk.size?'<span>'+fmtSize(apk.size)+'</span>':'')+'<span>Android '+esc(av)+'+</span></div>'+(apk?'<div class="vc">'+dc.toLocaleString('en-US')+(dc===1?' download':' downloads')+'</div>':'')+'</div><a class="vd" href="'+esc(href)+'" aria-label="Download version '+name+'">'+dIcon+'</a></div>'});
   g.innerHTML=rows.join('')+(rs.length>SHOW?'<button class="vmore" id="vmore" type="button">Show older versions</button>':'');
   var mb=$('vmore');if(mb)mb.onclick=function(){g.querySelectorAll('.vr[hidden]').forEach(function(x){x.hidden=false});mb.remove()};
 }
@@ -410,7 +412,7 @@ function get(u,o){return fetch(u,o).then(function(r){if(!r.ok)throw 0;return r.j
 function paint(rs){var j=JSON.stringify(rs);if(j===last)return;var open=!!last&&!$('vmore');renderVersions(rs);last=j;if(open&&$('vmore'))$('vmore').click()}
 function fail(){if(last)return;var c=null;try{c=JSON.parse(localStorage.getItem(key)||'null')}catch(e){}
 if(c){paint(c);return}
-$('vg').innerHTML='<div class="vr lt"><div><div class="vn">Latest<span class="tag">Latest</span></div><div class="vm"><span>Newest stable release</span><span>Android 8.0+</span></div></div><a class="vd" href="'+LATEST+'" aria-label="Download latest version"><svg viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg></a></div>'}
+$('vg').innerHTML='<div class="vr lt"><div><div class="vn">Music Studio<span class="tag">Latest</span></div><div class="vm"><span>Newest stable release</span><span>Android 8.0+</span></div></div><a class="vd" href="'+LATEST+'" aria-label="Download latest version"><svg viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg></a></div>'}
 function load(){if(busy)return;busy=true;
 get('/api/releases',{cache:'no-store'}).catch(function(){return get(GH,{headers:{Accept:'application/vnd.github+json'},cache:'no-store'})}).then(function(rs){try{localStorage.setItem(key,JSON.stringify(rs))}catch(e){}paint(rs)}).catch(fail).then(function(){busy=false})}
 load();
